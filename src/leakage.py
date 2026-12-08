@@ -9,8 +9,8 @@ from sklearn.preprocessing import StandardScaler
 from data import GOALS, IN_MATCH, PROCESSED, TEST, TRAIN, WARMUP, load_seasons
 from features import add_elo, add_form, pre_match_features
 
-CLASSES = np.array(["A", "D", "H"])  # sklearn orders labels alphabetically
-BOOKIE_PREFIXES = ["PSC", "AvgC", "PS", "Avg", "B365"]  # best source first
+CLASSES = np.array(["A", "D", "H"])  
+BOOKIE_PREFIXES = [ "AvgC", "Avg", "B365"]  
 
 
 def brier(y, P):
