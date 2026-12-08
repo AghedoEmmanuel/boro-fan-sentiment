@@ -34,8 +34,6 @@ def fit_predict(train, test, feats):
 
 
 def bookmaker_probs(df):
-    """Implied probabilities with the margin removed (proportional normalisation).
-    Uses the best available odds column per match."""
     P = np.full((len(df), 3), np.nan)
     source = pd.Series("none", index=df.index)
     for prefix in BOOKIE_PREFIXES:
@@ -77,12 +75,17 @@ def main():
     # Honest model: pre-match information only
     P_pre, model = fit_predict(train, test, pre)
     results.append(score("Pre-match model", test["FTR"], P_pre))
+    
+    #Abolation: does form add anything beyond Elo?
+    P_elo, _ = fit_predict(train, test, ["elo_diff"])
+    results.append(score("Elo-only model", test["FTR"], P_elo))
 
     # Bookmaker benchmark
     P_book, source = bookmaker_probs(test)
     ok = ~np.isnan(P_book).any(1)
     results.append(score("Bookmaker odds", test.loc[ok, "FTR"], P_book[ok]))
     print("bookmaker odds source:", source.value_counts().to_dict())
+    print(pd.crosstab(test["Season"], source).to_string())
 
     table = pd.DataFrame(results).round(3)
     print("\nAll test matches")

@@ -62,8 +62,8 @@ def add_form(df, n=5):
     cols.append("rest_days")
     out = df.copy()
     for side, team_col in [("home", "HomeTeam"), ("away", "AwayTeam")]:
-        part = long[["match_id", "team"] + cols].rename(
-            columns={c: f"{side}_{c}" for c in cols} | {"team": team_col})
+        part = long[["match_id", "Team"] + cols].rename(
+            columns={c: f"{side}_{c}" for c in cols} | {"Team": team_col})
         out = out.merge(part, on=["match_id", team_col], how="left")
     return out
 
