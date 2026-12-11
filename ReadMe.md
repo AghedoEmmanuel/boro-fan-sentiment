@@ -96,3 +96,4 @@ data/                not committed; recreated by the scripts
 ## Data sources
 
 - Match results, statistics and odds: [football-data.co.uk](https://www.football-data.co.uk/)
+Full run history and decisions: [docs/experimental_log.md](docs/experimental_log.md)
