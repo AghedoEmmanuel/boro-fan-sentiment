@@ -12,7 +12,7 @@ import requests
 
 # 1617 = Elo/form warm-up only. 1718-2223 = train. 2324-2526 = test.
 
-SEASONS = ["1617", "1718","1819", "1920", "2021", "2122", "2223", "2324", "2425", "2526"]
+SEASONS = ["1617", "1718","1819", "1920", "2021", "2122", "2223", "2324", "2425", "2526", "2627"]
 Base_URL = "https://www.football-data.co.uk/mmz4281/{season}/E1.csv"
 OUT = Path(__file__).resolve().parent.parent/"data"/"raw"
 

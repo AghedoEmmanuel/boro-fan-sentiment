@@ -7,7 +7,7 @@ PROCESSED = ROOT / "data" / "processed"
 
 WARMUP = ["1617"]
 TRAIN = ["1718", "1819", "1920", "2021", "2122", "2223"]
-TEST = ["2324", "2425", "2526"]
+TEST = ["2324", "2425", "2526","2627"]
 
 GOALS = ["FTHG", "FTAG"]
 IN_MATCH = ["HS", "AS", "HST", "AST", "HC", "AC", "HF", "AF", "HY", "AY", "HR", "AR"]
